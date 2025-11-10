@@ -104,7 +104,7 @@ public:
         /*通知其他线程任务队列里面有任务了*/
         notEmpty_.notify_all();
 
-        /*如果是动态线程池，那么如果没有空闲线程就需要创建线程并且没有空闲线程*/
+        /*如果是动态线程池，那么如果没有空闲线程就需要创建线程*/
         if(poolMode_ == threadMode::MODE_CACHED && taskSize_ > idleThreadSize_ 
             && curThreadSize_ < threadMaxThreshHold_)
         {
